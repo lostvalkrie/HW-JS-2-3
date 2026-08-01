@@ -43,3 +43,35 @@ for (let key in cat) {
     console.log(key, val ? "Yes" : "No");
   } else console.log(key, val);
 }
+
+// 3
+const Book = function (author, bookName, year, publisher, price) {
+  this.author = author;
+  this.bookName = bookName;
+  this.year = year;
+  this.publisher = publisher;
+  this.price = price;
+};
+
+Book.prototype.howManyYears = function () {
+  const nowYear = new Date().getFullYear();
+  const allYears = nowYear - this.year;
+  console.log(allYears);
+};
+
+Book.prototype.changePrice = function (newPrice) {
+  this.price = newPrice;
+};
+
+const book1 = new Book(
+  "Shuichi Shigeno",
+  "Initial D",
+  1995,
+  "Weekly Young Magazine",
+  320,
+);
+
+console.log(book1);
+book1.changePrice(2220);
+console.log(book1);
+book1.howManyYears();
