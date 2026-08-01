@@ -28,3 +28,18 @@ const customer3 = { ...customer };
 const customer4 = Object.assign({}, customer);
 
 delete customer.address;
+
+//2
+const cat = {
+  name: "Murka",
+  color: "black",
+  isMale: false,
+  isFurnitureDemage: true,
+};
+
+for (let key in cat) {
+  const val = cat[key];
+  if (typeof val === "boolean") {
+    console.log(key, val ? "Yes" : "No");
+  } else console.log(key, val);
+}
